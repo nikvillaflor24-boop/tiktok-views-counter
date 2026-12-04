@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Views Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="badge">LIVE</span>
+        <h1>TikTok Views Counter</h1>
+      </div>
+      <p class="subtitle">Track multiple TikTok videos in real time with saved local progress.</p>
+    </header>
+
+    <section class="videos-card" aria-label="Tracked videos">
+      <div class="videos-header">
+        <h2>Tracked Videos</h2>
+        <button id="addVideoBtn" class="btn btn-secondary btn-sm" type="button">+ New Video</button>
+      </div>
+      <div id="videoTabs" class="video-tabs" role="tablist" aria-label="Saved videos"></div>
+    </section>
+
+    <section class="controls-card" aria-label="Counter configuration">
+      <div class="input-row">
+        <div class="field">
+          <label for="videoLabel">Video Title / Label</label>
+          <input id="videoLabel" type="text" placeholder="e.g. Dance Trend Clip" />
+        </div>
+        <div class="field grow">
+          <label for="videoUrl">TikTok Video URL or ID</label>
+          <input
+            id="videoUrl"
+            type="text"
+            placeholder="https://www.tiktok.com/@creator/video/7400000000000000000"
+          />
+        </div>
+        <div class="field">
+          <label for="startViews">Starting Views</label>
+          <input id="startViews" type="number" min="0" step="1" value="124850" />
+        </div>
+        <div class="field">
+          <label for="growthRate">Views / Sec (Avg)</label>
+          <input id="growthRate" type="number" min="0" max="10000" step="0.5" value="12" />
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="toggleBtn" class="btn btn-primary" type="button">Pause Counter</button>
+        <button id="boostBtn" class="btn btn-secondary" type="button">+500 Views Boost</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">Reset Current</button>
+        <button id="deleteVideoBtn" class="btn btn-danger-ghost" type="button">Delete Video</button>
+        <label class="toggle-wrap">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>Milestone chime</span>
+        </label>
+      </div>
+      <p id="statusText" class="status-text">Mode: Simulated Live Stream • Saved to localStorage</p>
+    </section>
+
+    <section class="counter-hero" aria-live="polite">
+      <div id="activeVideoTitle" class="counter-sublabel">Video #1</div>
+      <div class="counter-label">TOTAL VIEWS</div>
+      <div id="viewCount" class="counter-value">124,850</div>
+      <div id="deltaBadge" class="delta-badge">+0 since session start</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-title">Views / Minute</span>
+        <strong id="vpmStat" class="stat-num">720</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-title">Session Gain</span>
+        <strong id="gainStat" class="stat-num">+0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-title">Next Milestone</span>
+        <strong id="milestoneStat" class="stat-num">250,000</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-title">Progress to Goal</span>
+        <strong id="progressStat" class="stat-num">0%</strong>
+      </article>
+    </section>
+
+    <section class="progress-section">
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <section class="log-card">
+      <h2>Recent Activity</h2>
+      <ul id="activityLog" class="activity-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
